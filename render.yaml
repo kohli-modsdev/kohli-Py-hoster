@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: kohli-vps-panel
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "7741897793"
+      - key: WEB_APP_URL
+        sync: false
+      - key: LOG_CHANNEL_ID
+        value: "-1003783686802"
+      - key: PROOF_CHANNEL_ID
+        value: "@payoutofkohlibotsss"
+      - key: FORCE_JOIN_CHANNELS
+        value: "@botsbykohli"
+      - key: UPI_ID
+        value: "vikasdev@fam"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+    healthCheckPath: /health
+    autoDeploy: true
