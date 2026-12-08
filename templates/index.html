@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#060815">
+<title>ᴋᴏʜʟɪ ᴍᴏᴅꜱ — VPS Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+<div class="scan-overlay"></div>
+
+<section id="login-screen" class="screen active">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="logo-ring"></div>
+      <div class="logo-ring logo-ring-2"></div>
+      <div class="logo-core">K</div>
+    </div>
+    <h1 class="brand">ᴋᴏʜʟɪ <span>ᴍᴏᴅꜱ</span></h1>
+    <p class="brand-sub">VPS PANEL · v2.0</p>
+    <div class="login-card glass">
+      <div class="field">
+        <label>USER ID</label>
+        <div class="uid-display">
+          <span id="login-uid">—</span>
+          <span class="uid-pulse"></span>
+        </div>
+      </div>
+      <button id="btn-send-otp" class="btn btn-primary btn-block">
+        <span class="btn-icon">⚡</span>
+        <span>SEND LOGIN OTP</span>
+      </button>
+      <div id="otp-section" class="otp-section hidden">
+        <div class="field">
+          <label>ENTER 6-DIGIT OTP</label>
+          <div class="otp-inputs" id="otp-inputs">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-cell">
+          </div>
+        </div>
+        <button id="btn-verify-otp" class="btn btn-success btn-block">
+          <span class="btn-icon">✓</span>
+          <span>VERIFY & LOGIN</span>
+        </button>
+        <p class="otp-hint">Check your Telegram chat for the OTP</p>
+      </div>
+    </div>
+    <p class="login-footer">Secured by Telegram WebApp · OTP auto-expires in 5 min</p>
+  </div>
+</section>
+
+<section id="app-screen" class="screen">
+  <header class="app-header glass">
+    <div class="header-left">
+      <div class="header-logo">
+        <div class="logo-mini">K</div>
+      </div>
+      <div class="header-brand">
+        <div class="header-title">ᴋᴏʜʟɪ <span>ᴍᴏᴅꜱ</span></div>
+        <div class="header-status"><span class="dot dot-online"></span> <span id="header-username">User</span></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="btn-logout" title="Logout">⏻</button>
+    </div>
+  </header>
+
+  <nav class="app-nav glass">
+    <button class="nav-item active" data-view="overview"><span class="nav-ico">◈</span> Overview</button>
+    <button class="nav-item" data-view="files"><span class="nav-ico">▣</span> My Files</button>
+    <button class="nav-item" data-view="upload"><span class="nav-ico">↑</span> Upload</button>
+    <button class="nav-item" data-view="profile"><span class="nav-ico">◉</span> Profile</button>
+    <button class="nav-item" data-view="plans"><span class="nav-ico">◆</span> Plans</button>
+    <button class="nav-item" data-view="support"><span class="nav-ico">✦</span> Support</button>
+    <button class="nav-item nav-admin hidden" data-view="admin"><span class="nav-ico">♔</span> Admin</button>
+  </nav>
+
+  <main class="app-main">
+    <div class="view active" id="view-overview">
+      <div class="view-head"><h2>Overview</h2><p>Real-time system pulse</p></div>
+      <div class="stat-grid">
+        <div class="stat-card glass"><div class="stat-ico stat-blue">◈</div><div class="stat-val" id="stat-users">—</div><div class="stat-lbl">Users</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-green">▣</div><div class="stat-val" id="stat-running">—</div><div class="stat-lbl">Running</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-purple">◉</div><div class="stat-val" id="stat-files">—</div><div class="stat-lbl">My Files</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-amber">◆</div><div class="stat-val" id="stat-limit">—</div><div class="stat-lbl">My Limit</div></div>
+      </div>
+      <div class="scanner-panel glass">
+        <div class="scanner-head"><h3>System Scanner</h3><span class="scanner-badge"><span class="dot dot-online"></span> LIVE</span></div>
+        <div class="scanner-box">
+          <div class="scanner-grid"></div>
+          <div class="scanner-sweep"></div>
+          <div class="scanner-dots">
+            <span class="s-dot" style="--d:0.5s;--x:20%;--y:30%"></span>
+            <span class="s-dot" style="--d:1.2s;--x:60%;--y:50%"></span>
+            <span class="s-dot" style="--d:0.8s;--x:80%;--y:20%"></span>
+            <span class="s-dot" style="--d:1.5s;--x:40%;--y:70%"></span>
+            <span class="s-dot" style="--d:2s;--x:70%;--y:80%"></span>
+          </div>
+          <div class="scanner-log" id="scanner-log">
+            <div class="scan-line">› initializing kohli-mods core...</div>
+            <div class="scan-line">› auth handshake complete</div>
+            <div class="scan-line">› scanning hosted scripts...</div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card glass" data-view="upload"><div class="quick-ico">↑</div><div class="quick-lbl">Upload Bot</div></button>
+        <button class="quick-card glass" data-view="files"><div class="quick-ico">▣</div><div class="quick-lbl">Manage Files</div></button>
+        <button class="quick-card glass" data-view="plans"><div class="quick-ico">◆</div><div class="quick-lbl">Upgrade</div></button>
+        <button class="quick-card glass" data-view="support"><div class="quick-ico">✦</div><div class="quick-lbl">Support</div></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-files">
+      <div class="view-head"><h2>My Hosted Files</h2><p>Start, stop, restart or view logs</p></div>
+      <div id="files-list" class="files-list">
+        <div class="empty-state glass"><div class="empty-ico">▣</div><p>No files uploaded yet</p><small>Go to Upload section to host your first bot</small></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-upload">
+      <div class="view-head"><h2>Upload Script</h2><p>.py / .js / .zip supported — auto module install enabled</p></div>
+      <div class="upload-zone glass" id="upload-zone">
+        <input type="file" id="upload-input" accept=".py,.js,.zip" hidden>
+        <div class="upload-ico">↑</div>
+        <h3>Drop file or tap to browse</h3>
+        <p>Python · JavaScript · ZIP (with requirements.txt / package.json)</p>
+        <div class="upload-progress hidden" id="upload-progress">
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p id="upload-status">Uploading...</p>
+        </div>
+      </div>
+      <div class="upload-features">
+        <div class="uf-item glass"><span class="uf-ico">⚡</span> Auto Module Install</div>
+        <div class="uf-item glass"><span class="uf-ico">🔄</span> 24/7 Hosting</div>
+        <div class="uf-item glass"><span class="uf-ico">📜</span> Live Logs</div>
+        <div class="uf-item glass"><span class="uf-ico">🛡️</span> Process Isolation</div>
+      </div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <div class="view-head"><h2>Profile</h2><p>Your account details</p></div>
+      <div class="profile-card glass" id="profile-card">
+        <div class="profile-avatar" id="profile-avatar">U</div>
+        <h3 id="profile-name">User</h3>
+        <p class="profile-uid" id="profile-uid">—</p>
+        <div class="profile-status" id="profile-status">—</div>
+        <div class="profile-stats">
+          <div class="ps-item"><div class="ps-val" id="ps-files">0</div><div class="ps-lbl">Files</div></div>
+          <div class="ps-item"><div class="ps-val" id="ps-limit">0</div><div class="ps-lbl">Limit</div></div>
+          <div class="ps-item"><div class="ps-val" id="ps-status">—</div><div class="ps-lbl">Plan</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-plans">
+      <div class="view-head"><h2>Premium Plans</h2><p>Upgrade for more file slots</p></div>
+      <div id="plans-list" class="plans-list"></div>
+      <div class="upi-card glass" id="upi-card">
+        <h3>Payment Method</h3>
+        <p>Pay via UPI and send screenshot to admin for verification</p>
+        <div class="upi-id" id="upi-id-display">—</div>
+        <button class="btn btn-primary btn-block" id="btn-copy-upi">COPY UPI ID</button>
+      </div>
+    </div>
+
+    <div class="view" id="view-support">
+      <div class="view-head"><h2>Support</h2><p>Get help from admin</p></div>
+      <div class="support-card glass">
+        <div class="support-ico">✦</div>
+        <h3>Need assistance?</h3>
+        <p>Contact admin directly via Telegram for any issues with your hosted bots, payments, or account.</p>
+        <button class="btn btn-primary btn-block" id="btn-contact-admin">CONTACT ADMIN</button>
+      </div>
+      <div class="howto-card glass">
+        <h3>How to use</h3>
+        <ul>
+          <li><b>Upload:</b> Send .py, .js, or .zip file. Auto module install handles dependencies.</li>
+          <li><b>Manage:</b> Start / Stop / Restart / Delete / View Logs from My Files.</li>
+          <li><b>Plans:</b> Buy premium via UPI — admin verifies and activates.</li>
+          <li><b>24/7:</b> Your scripts stay alive as long as panel is running.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="view" id="view-admin">
+      <div class="view-head"><h2>Admin Panel</h2><p>Owner controls</p></div>
+      <div class="admin-grid">
+        <button class="admin-card glass" id="admin-run-all"><div class="ac-ico ac-green">▶</div><div class="ac-lbl">Run All</div></button>
+        <button class="admin-card glass" id="admin-lock"><div class="ac-ico ac-amber">🔒</div><div class="ac-lbl" id="lock-lbl">Lock</div></button>
+        <button class="admin-card glass" id="admin-broadcast"><div class="ac-ico ac-blue">📢</div><div class="ac-lbl">Broadcast</div></button>
+        <button class="admin-card glass" id="admin-refresh"><div class="ac-ico ac-purple">↻</div><div class="ac-lbl">Refresh</div></button>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card glass"><div class="stat-ico stat-blue">◈</div><div class="stat-val" id="admin-stat-users">—</div><div class="stat-lbl">Users</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-green">▣</div><div class="stat-val" id="admin-stat-running">—</div><div class="stat-lbl">Running</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-purple">◉</div><div class="stat-val" id="admin-stat-files">—</div><div class="stat-lbl">Files</div></div>
+        <div class="stat-card glass"><div class="stat-ico stat-amber">◆</div><div class="stat-val" id="admin-stat-fb">—</div><div class="stat-lbl">Firebases</div></div>
+      </div>
+      <div class="fb-manager glass">
+        <div class="fb-head"><h3>Firebase Manager</h3><span class="fb-count" id="fb-count">0 configs</span></div>
+        <div class="fb-bulk glass-inset">
+          <label>BULK ADD (one JSON config per line, format: name|json_config)</label>
+          <textarea id="fb-bulk-input" class="fb-textarea" placeholder="MyBot1|{&quot;apiKey&quot;:&quot;...&quot;}&#10;MyBot2|{&quot;apiKey&quot;:&quot;...&quot;}"></textarea>
+          <div class="fb-actions">
+            <button class="btn btn-primary" id="fb-bulk-add">BULK ADD ALL</button>
+            <button class="btn btn-danger" id="fb-remove-all">REMOVE ALL</button>
+          </div>
+        </div>
+        <div class="fb-add-single glass-inset">
+          <label>ADD SINGLE</label>
+          <input type="text" id="fb-name" class="fb-input" placeholder="Config name (optional)">
+          <textarea id="fb-config" class="fb-textarea" placeholder='{"apiKey":"..."}' rows="3"></textarea>
+          <button class="btn btn-success btn-block" id="fb-add-single">ADD FIREBASE</button>
+        </div>
+        <div class="fb-list" id="fb-list"><div class="fb-empty">No firebase configs yet</div></div>
+      </div>
+      <div class="admin-section glass"><h3>All Users</h3><div id="admin-users-list" class="admin-list"></div></div>
+      <div class="admin-section glass"><h3>All Hosted Files</h3><div id="admin-files-list" class="admin-list"></div></div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-card glass">
+    <h3 id="modal-title">Title</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
