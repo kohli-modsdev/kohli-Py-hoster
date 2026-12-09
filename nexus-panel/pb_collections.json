@@ -1,0 +1,616 @@
+[
+  {
+    "name": "members",
+    "type": "base",
+    "listRule": "@request.auth.id = user || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = user || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id && @request.body.plan = \"free\" && @request.body.blocked = false",
+    "updateRule": "(@request.auth.id = user && @request.body.plan:isset = false && @request.body.blocked:isset = false && @request.body.email:isset = false && @request.body.user:isset = false) || @request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "user",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "email",
+        "type": "text",
+        "max": 200
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "max": 120
+      },
+      {
+        "name": "plan",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "blocked",
+        "type": "bool"
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "max": 500
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "bots",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "(@request.auth.id = owner && @request.body.owner:isset = false) || @request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "max": 60
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "max": 60
+      },
+      {
+        "name": "runtime",
+        "type": "select",
+        "values": [
+          "python",
+          "node",
+          "static"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "region",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "entry",
+        "type": "text",
+        "max": 120
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "values": [
+          "running",
+          "stopped",
+          "crashed",
+          "pending",
+          "deploying"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "plan",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "keep_alive",
+        "type": "bool"
+      },
+      {
+        "name": "env",
+        "type": "text",
+        "max": 8000
+      },
+      {
+        "name": "cpu",
+        "type": "number"
+      },
+      {
+        "name": "ram",
+        "type": "number"
+      },
+      {
+        "name": "uptime",
+        "type": "number"
+      },
+      {
+        "name": "restarts",
+        "type": "number"
+      },
+      {
+        "name": "version",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "max": 1000
+      },
+      {
+        "name": "last_beat",
+        "type": "date"
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "bot_logs",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "bot",
+        "type": "relation",
+        "required": true,
+        "collectionId": "bots",
+        "maxSelect": 1
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "level",
+        "type": "select",
+        "values": [
+          "info",
+          "warn",
+          "error",
+          "ok"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "line",
+        "type": "text",
+        "max": 3000
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "events",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "bot",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "kind",
+        "type": "select",
+        "values": [
+          "deploy",
+          "start",
+          "stop",
+          "restart",
+          "crash",
+          "login",
+          "licence",
+          "billing",
+          "security"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "max": 300
+      },
+      {
+        "name": "meta",
+        "type": "json"
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "licenses",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id && @request.body.redeemed = false",
+    "updateRule": "(@request.auth.id = owner && @request.body.owner:isset = false && @request.body.redeemed:isset = false) || @request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "required": true,
+        "max": 80
+      },
+      {
+        "name": "plan",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "days",
+        "type": "number"
+      },
+      {
+        "name": "active",
+        "type": "bool"
+      },
+      {
+        "name": "redeemed",
+        "type": "bool"
+      },
+      {
+        "name": "redeemed_at",
+        "type": "date"
+      },
+      {
+        "name": "bound_hwid",
+        "type": "text",
+        "max": 120
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "max": 300
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "payments",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id && @request.body.status = \"pending\"",
+    "updateRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "plan",
+        "type": "text",
+        "max": 40
+      },
+      {
+        "name": "amount",
+        "type": "number"
+      },
+      {
+        "name": "method",
+        "type": "select",
+        "values": [
+          "upi",
+          "usdt"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "ref",
+        "type": "text",
+        "max": 120
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "values": [
+          "pending",
+          "approved",
+          "rejected"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "max": 500
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "tickets",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "(@request.auth.id = owner && @request.body.owner:isset = false) || @request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "required": true,
+        "max": 200
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "max": 4000
+      },
+      {
+        "name": "priority",
+        "type": "select",
+        "values": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "values": [
+          "open",
+          "answered",
+          "closed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "ticket_messages",
+    "type": "base",
+    "listRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id && (@request.body.staff = false || @request.auth.email = \"admin@kohlimods.app\")",
+    "updateRule": null,
+    "deleteRule": "@request.auth.id = owner || @request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "ticket",
+        "type": "relation",
+        "required": true,
+        "collectionId": "tickets",
+        "maxSelect": 1
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "max": 4000
+      },
+      {
+        "name": "staff",
+        "type": "bool"
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "announcements",
+    "type": "base",
+    "listRule": "active = true || @request.auth.email = \"admin@kohlimods.app\"",
+    "viewRule": "active = true || @request.auth.email = \"admin@kohlimods.app\"",
+    "createRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "updateRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "title",
+        "type": "text",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "max": 2000
+      },
+      {
+        "name": "level",
+        "type": "select",
+        "values": [
+          "info",
+          "warn",
+          "critical"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "active",
+        "type": "bool"
+      },
+      {
+        "name": "author",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "updateRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "deleteRule": "@request.auth.email = \"admin@kohlimods.app\"",
+    "fields": [
+      {
+        "name": "key",
+        "type": "text",
+        "required": true,
+        "max": 60
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "max": 4000
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  }
+]

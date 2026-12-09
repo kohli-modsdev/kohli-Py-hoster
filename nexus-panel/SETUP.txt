@@ -1,0 +1,31 @@
+NEXUS 3.0 — hosting control plane
+=================================
+
+WHAT'S IN THIS ZIP
+  dist/                 production build (upload this folder to any static host)
+  src/                  full front-end source (React + Vite)
+  pb_collections.json   database schema + row-level security rules
+  package.json          dependencies
+
+RUN LOCALLY
+  npm install
+  npm run dev            -> http://localhost:5173
+  npm run build          -> dist/
+
+SELF-HOST (your own server)
+  1. Backend: run PocketBase, then import pb_collections.json through the admin UI
+     (/_/ -> Settings -> Import collections).
+  2. Front-end: put dist/ behind nginx, reverse-proxy /api to PocketBase.
+  3. Owner account: register with admin@kohlimods.app — the admin suite unlocks for
+     that email only (rules in pb_collections.json reference it).
+  4. SPA fallback in nginx: try_files $uri $uri/ /index.html;
+
+SECURITY (v3.1)
+  - every collection is scoped to its owner by server-side rules
+  - admin actions are gated to the owner email in the rule engine, not in the UI
+  - sessions expire in 12h, panel auto-locks after 45 min of idle time
+  - no secrets, tokens or keys are bundled in this archive
+  - v3.1: server rules now verify owner on every create, block plan/payment/staff self-escalation
+  - deploy/nginx.conf: CSP, HSTS, login rate-limit, PocketBase admin UI limited to localhost
+  - register admin@kohlimods.app FIRST, right after install (email is unique, so nobody else can claim it later)
+  - dist/ is stale: run `npm install && npm run build` to regenerate it from this source
